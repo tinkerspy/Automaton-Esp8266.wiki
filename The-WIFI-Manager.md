@@ -1,3 +1,7 @@
+### The WIFi Manager ###
+
+The Atm_esp8266_wifi component connects to a wifi network and generates actions on connect and disconnect events.
+
 * begin()
 * onChange()
 * ip()
