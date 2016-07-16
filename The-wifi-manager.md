@@ -1,3 +1,9 @@
+* begin()
+* onChange()
+* led()
+* start()
+* trace()
+* EVT_START
 
 ### Synopsis ###
 
