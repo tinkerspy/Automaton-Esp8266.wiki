@@ -10,6 +10,7 @@ Atm_esp8266_wifi wifi;
 Atm_esp8266_httpd_simple server( 80 );
 
 void setup() {
+
   wifi.begin( "MySSID", "MyPASSWORD" )
     .onChange( true, server, server.EVT_START )
     .start();
@@ -17,6 +18,7 @@ void setup() {
   server.begin()
     .onRequest()
     .reply( "<!DOCTYPE html><html><body>Hello world!</body></html>" );
+
 }
 
 void loop() {
