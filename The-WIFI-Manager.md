@@ -175,7 +175,7 @@ void setup() {
 }
 ```
 
-### Atm_player & trace( Stream & stream ) ###
+### Atm_esp8266_wifi & trace( Stream & stream ) ###
 
 To monitor the behavior of this machine you may log state change events to a Stream object like Serial.
 
