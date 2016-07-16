@@ -1,5 +1,6 @@
 * begin()
 * onChange()
+* ip()
 * led()
 * start()
 * trace()
@@ -29,7 +30,7 @@ void setup() {
     .onChange( false, [] ( int idx, int v, int up ) {
       Serial.println( "Lost WIFI connection" );
     }) 
-    .led( BUILTIN_LED, true ) // Led indicates WIFI status
+    .led( LED_BUILTIN, true ) // Led indicates WIFI status
     .start();
 
 }
@@ -41,7 +42,7 @@ void loop() {
 ```
 
 
-### begin( const char ssid[], const char password[] )
+### Atm_esp8266_wifi & begin( const char ssid[], const char password[] )
 
 Initializes the Atm_esp8266_wifi state machine and sets the SSID and WPA2 password. The connection is not made until an EVT_START event is received or the start() method gets called.
 
@@ -53,7 +54,7 @@ void setup() {
 }
 ```
 
-### onChange( int state, {connector}, {connector-arg} ) ###
+### Atm_esp8266_wifi & onChange( int state, {connector}, {connector-arg} ) ###
 
 Called whenever a WIFI connection is created or lost. The state argument is be ```true``` for a connection made and 
 ```false``` for a connection lost.
@@ -90,7 +91,7 @@ void setup() {
 }
 ```
 
-### onChange( {connector}, {connector-arg} ) ###
+### Atm_esp8266_wifi & onChange( {connector}, {connector-arg} ) ###
 
 This version of the onChange() method is called whenever the wifi status changes. The new state is in the v argument.
 
@@ -115,10 +116,66 @@ void setup() {
 ```
 
 
-### led( int pin, bool activeLow ) ###
+### IPAddress ip() ###
 
-### start( void ) ###
+Returns the ip address assigned to us by the WIFI network.
+
+```c++
+  wifi.begin( ap_ssid, ap_password )
+    .onChange( true, [] ( int idx, int v, int up ) {
+      Serial.print( "Connected to Wifi, browse to http://" );
+      Serial.println( wifi.ip() );
+    });
+```
+
+### Atm_esp8266_wifi & led( int pin, bool activeLow = false ) ###
+
+Connects a digital pin to the WIFI state machine so that a led connected to it follows the status of the WIFI connection. Note that the built in led in the Wemos is active low.
+
+```c++
+void setup() {
+
+  wifi.begin( ap_ssid, ap_password )
+    .led( LED_BUILTIN, true ) // Led indicates WIFI status
+    .start();
+}
+```
+
+### Atm_esp8266_wifi & start( void ) ###
+
+Starts up the WIFI connection (equivalent to triggering an EVT_START event).
+
+```c++
+void setup() {
+
+  wifi.begin( ap_ssid, ap_password )
+    .start();
+}
+```
 
 ### EVT_START ###
 
-### trace( Stream stream ) ###
+Starts up the WIFI connection (equivalent to triggering an EVT_START event).
+
+```c++
+
+void setup() {
+  Serial.begin( 9600 );
+  Serial.println( "Press the button to connect to the WIFI network" );
+
+  wifi.begin( ap_ssid, ap_password );
+
+  button.begin( D2 )
+    .onPress( wifi, wifi.EVT_START );
+
+}
+```
+
+### Atm_player & trace( Stream & stream ) ###
+
+To monitor the behavior of this machine you may log state change events to a Stream object like Serial.
+
+```c++
+Serial.begin( 9600 );
+wifi.trace( Serial );
+```
