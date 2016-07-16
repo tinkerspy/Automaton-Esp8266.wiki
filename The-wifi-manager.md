@@ -47,5 +47,14 @@ void setup() {
 }
 ```
 
+### onChange( int state, {connector}, {connector-arg} ) ###
 
+### onChange( {connector}, {connector-arg} ) ###
 
+### led( int pin, bool activeLow ) ###
+
+### start( void ) ###
+
+### EVT_START ###
+
+### trace( Stream stream ) ###
