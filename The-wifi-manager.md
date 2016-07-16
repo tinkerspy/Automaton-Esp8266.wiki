@@ -7,12 +7,15 @@
 
 Atm_esp8266_wifi wifi;
 
+char ap_ssid[] = "MySSID";
+char ap_password[] = "MyPASSWORD";
+
 void setup() {
 
   Serial.begin( 9600 );
   Serial.println( "Connecting to WIFI" );
 
-  wifi.begin( "MySSID", "MyPASSWORD" )
+  wifi.begin( ap_ssid, ap_password )
     .onChange( true, [] ( int idx, int v, int up ) {
       Serial.print( "Connected to Wifi, browse to http://" );
       Serial.println( wifi.ip() );
@@ -20,7 +23,7 @@ void setup() {
     .onChange( false, [] ( int idx, int v, int up ) {
       Serial.println( "Lost WIFI connection" );
     }) 
-    .led( BUILTIN_LED< true )
+    .led( BUILTIN_LED, true ) // Led indicates WIFI status
     .start();
 
 }
