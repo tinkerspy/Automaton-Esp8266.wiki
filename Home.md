@@ -10,14 +10,20 @@ Automaton-Esp8266 is an extension to the Automaton framework that supports netwo
 
 Atm_esp8266_wifi wifi;
 Atm_esp8266_httpd_simple server( 80 );
+Atm_led led;
 
 void setup() {
+
+  led.begin( D5 );
 
   wifi.begin( "MySSID", "MyPASSWORD" )
     .onChange( true, server, server.EVT_START )
     .start();
 
   server.begin()
+    .onRequest( "/on", led, led.EVT_ON )
+    .onRequest( "/off", led, led.EVT_OFF )
+    .onRequest( "/blink", led, led.EVT_BLINK )
     .onRequest()
     .reply( "<!DOCTYPE html><html><body>Hello world!</body></html>" );
 
