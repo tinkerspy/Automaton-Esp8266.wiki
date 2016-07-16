@@ -1,1 +1,37 @@
-Welcome to the Automaton-Esp8266 wiki!
+Automaton-Esp8266 is an extension to the Automaton framework that supports network operations in an event driven manner on the esp8266 microcontrollers. It encapsulates esp8266 library functions in an Automaton like interface.
+
+```c++
+#include <Automaton.h>
+#include <Atm_esp8266.h>
+
+// Minimal Hello World webserver
+
+Atm_esp8266_wifi wifi;
+Atm_esp8266_httpd_simple server( 80 );
+
+void setup() {
+  wifi.begin( "MySSID", "MyPASSWORD" )
+    .onChange( true, server, server.EVT_START )
+    .start();
+
+  server.begin()
+    .onRequest()
+    .reply( "<!DOCTYPE html><html><body>Hello world!</body></html>" );
+}
+
+void loop() {
+  automaton.run();
+}
+```
+
+### Wifi manager ###
+
+The Atm_esp8266_wifi component connects to a wifi network and generations actions on connect and disconnect events.
+
+### Web server ###
+
+The Atm_esp8266_httpd_simple component provides an event driven web server with a very simple Automaton interface.
+
+### Web client###
+
+The Atm_esp8266_httpc_simple component provides an event driven web client with a very simple Automaton interface.
