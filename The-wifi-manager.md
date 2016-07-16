@@ -40,33 +40,11 @@ void loop() {
 Initializes the Atm_esp8266_wifi state machine and sets the SSID and WPA2 password. The connection is not made until an EVT_START event is received or the start() method gets called.
 
 ```c++
-#include <Automaton.h>
-#include <Atm_esp8266.h>
-
-Atm_esp8266_wifi wifi;
-
 void setup() {
 
-  Serial.begin( 9600 );
-  Serial.println( "Connecting to WIFI" );
-
-  wifi.begin( "MySSID", "MyPASSWORD" )
-    .onChange( true, [] ( int idx, int v, int up ) {
-      Serial.print( "Connected to Wifi, browse to http://" );
-      Serial.println( wifi.ip() );
-    });
-    .onChange( false, [] ( int idx, int v, int up ) {
-      Serial.println( "Lost WIFI connection" );
-    }) 
-    .led( BUILTIN_LED< true )
-    .start();
+  wifi.begin( "MySSID", "MyPASSWORD" );
 
 }
-
-void loop() {
-  automaton.run();
-}
-
 ```
 
 
