@@ -6,7 +6,7 @@ Automaton-Esp8266 is an extension to the Automaton framework that supports netwo
 #include <Automaton.h>
 #include <Atm_esp8266.h>
 
-// Minimal Hello World webserver
+// Minimal Hello World webserver with led control
 
 Atm_esp8266_wifi wifi;
 Atm_esp8266_httpd_simple server( 80 );
