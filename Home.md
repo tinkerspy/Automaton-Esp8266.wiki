@@ -30,7 +30,7 @@ void loop() {
 
 ### Wifi manager ###
 
-The Atm_esp8266_wifi component connects to a wifi network and generations actions on connect and disconnect events.
+The Atm_esp8266_wifi component connects to a wifi network and generates actions on connect and disconnect events.
 
 ### Web server ###
 
