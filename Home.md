@@ -45,3 +45,11 @@ The Atm_esp8266_httpd_simple component provides an event driven web server with 
 ### Web client###
 
 The Atm_esp8266_httpc_simple component provides an event driven web client with a very simple Automaton interface.
+
+### Examples ###
+
+## hello_world.ino ##
+
+A very basic webserver that listens to the / url and displays a *Hello World!* message in the web browser.
+
+Source code: [hello_world.ino](/tinkerspy/Automaton-Esp8266/blob/master/examples/hello_world/hello_world.ino)
