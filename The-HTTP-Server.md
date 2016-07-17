@@ -81,6 +81,31 @@ void loop() {
 Initializes the HTTP server state machine.
 Not ethat the web server will only start listening for incoming connections after an EVT_START event (or the start() method).
 
+```c++
+#include <Automaton.h>
+#include <Atm_esp8266.h>
+
+Atm_esp8266_wifi wifi;
+Atm_esp8266_httpd_simple server( 80 );
+Atm_led led;
+
+void setup() {
+
+  led.begin( D5 );
+
+  wifi.begin( "MySSID", "MyPASSWORD" ) 
+    .onChange( true, server, server.EVT_START )
+    .start();
+
+  server.begin() 
+    .onRequest( "/toggle", led, led.EVT_TOGGLE );
+}
+
+void loop() {
+  automaton.run();
+}
+```
+
 ### Atm_esp8266_httpd_simple & reply( const char * s ) ###
 
 Sets the content that is returned when a URL is accessed. The default reply is a two character string: 'OK'.
