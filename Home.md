@@ -40,11 +40,11 @@ The Atm_esp8266_wifi component connects to a wifi network and generates actions 
 
 ### Web server ###
 
-The Atm_esp8266_httpd_simple component provides an event driven web server with a very simple Automaton interface.
+The Atm_esp8266_httpd_simple component provides an asynchronous event driven web server with a simple Automaton interface.
 
 ### Web client###
 
-The Atm_esp8266_httpc_simple component provides an event driven web client with a very simple Automaton interface.
+The Atm_esp8266_httpc_simple component provides an asynchronous event driven web client with a simple Automaton interface.
 
 ### Examples ###
 
