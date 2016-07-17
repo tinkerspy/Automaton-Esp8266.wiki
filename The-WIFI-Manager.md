@@ -2,13 +2,17 @@
 
 The Atm_esp8266_wifi component connects to a wifi network and generates actions on connect and disconnect events.
 
-* begin()
-* onChange()
-* ip()
-* led()
-* start()
-* trace()
-* EVT_START
+<!-- md-tocify-begin -->
+* [The WIFi Manager](#the-wifi-manager)  
+* [Synopsis](#synopsis)  
+* [onChange()](#atm_esp8266_wifi--onchange-int-state-connector-connector-arg-)  
+* [ip()](#ipaddress-ip-)  
+* [led()](#atm_esp8266_wifi--led-int-pin-bool-activelow--false-)  
+* [start()](#atm_esp8266_wifi--start-void-)  
+* [EVT_START](#evt_start)  
+* [trace()](#atm_esp8266_wifi--trace-stream--stream-)  
+
+<!-- md-tocify-end -->
 
 ### Synopsis ###
 
