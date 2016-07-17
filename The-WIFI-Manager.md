@@ -124,7 +124,7 @@ void setup() {
 ```
 
 
-### IPAddress ip() ###
+### IPAddress ip( void ) ###
 
 Returns the ip address assigned to us by the WIFI network.
 
