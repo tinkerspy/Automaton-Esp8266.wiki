@@ -73,3 +73,16 @@ void loop() {
   automaton.run();
 }
 ```
+
+### begin() ###
+### reply() ###
+### onRequest() ###
+### send() ###
+### start() ###
+### list() ###
+### args() ###
+### arg() ###
+### argName() ###
+### uri() ###
+### EVT_START ###
+### trace() ###
