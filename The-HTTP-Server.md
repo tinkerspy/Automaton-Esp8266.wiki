@@ -3,8 +3,6 @@
 The Atm_esp8266_httpd_simple component provides an asynchronous event driven web server with a simple Automaton interface.
 
 <!-- md-tocify-begin -->
-* [The HTTP server](#the-http-server)  
-* [Synopsis](#synopsis)  
 * [begin()](#atm_esp8266_httpd_simple--begin-void-)  
 * [reply()](#atm_esp8266_httpd_simple--reply-const-char--s-)  
 * [onRequest()](#atm_esp8266_httpd_simple--onrequest-url-connector-connector-arg-)  
@@ -12,7 +10,7 @@ The Atm_esp8266_httpd_simple component provides an asynchronous event driven web
 * [start()](#atm_esp8266_httpd_simple--start-)  
 * [args()](#int-args-)  
 * [arg()](#string-arg-int-idx-)  
-* [argName()](#string-argname-)  
+* [argName()](#string-argname)  
 * [uri()](#string-uri-)  
 * [EVT_START](#evt_start)  
 * [trace()](#atm_esp8266_httpd_simple--trace-)  
