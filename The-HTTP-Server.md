@@ -74,34 +74,48 @@ void loop() {
 }
 ```
 
-### begin( void ) ###
+### Atm_esp8266_httpd_simple & begin( void ) ###
 
 Initializes the HTTP server state machine.
 
-### reply( const char * s ) ###
+### Atm_esp8266_httpd_simple & reply( const char * s ) ###
 
 Sets the content that is returned when a URL is accessed. The default reply is a two character string: 'OK'.
 
-The reply() content is only used if no other content is sent by the handler via the send() method.
 
 ```c++
   // Reply 'Hello world' to every request to every URL
   server.begin()
-    reply( "Hello world" )
-    onRequest();
+    .reply( "Hello world" )
+    .onRequest();
 
 ```
 
-### onRequest( url, {connector}, {connector-arg} ) ###
+The reply() content is only used if no other content is sent by the handler via the send() method.
+
+```c++
+  // Reply 'Hello world' to every request to every URL except /on
+  server.begin()
+    .reply( "Hello world" )
+    .onRequest()
+    .onRequest( "/on", [] ( int idx, int v, int up ) {
+      server.send( "Led is now on" );
+      led.on();
+    });
+
+```
+
+
+### Atm_esp8266_httpd_simple & onRequest( url, {connector}, {connector-arg} ) ###
 
 Sets a handler for a certain url. 
 
-### onRequest( {connector}, {connector-arg} ) ###
+### Atm_esp8266_httpd_simple & onRequest( {connector}, {connector-arg} ) ###
 
 Sets a handler for all urls.
 Also useful to create a 404 page.
 
-### onRequest() ###
+### Atm_esp8266_httpd_simple & onRequest() ###
 
 Catchall for all urls. This form of onRequest() makes sure all incoming HTTP requests receive the installed reply(). Specific onRequest calls take precedence.
 
@@ -115,12 +129,35 @@ Catchall for all urls. This form of onRequest() makes sure all incoming HTTP req
     });
 ```
 
-### send() ###
-### start() ###
-### list() ###
+### Atm_esp8266_httpd_simple & send( int result, String content_type, String content ) ###
+
+Send a result code, content type and content string to the client web browser.
+
+```c++
+  server.begin()
+    .onRequest( "/on", led, led.EVT_ON )
+    .onRequest( "/off", led, led.EVT_OFF )
+    .onRequest( [] ( int idx, int v, int up ) {
+      server.send( 404, "text/plain", "Page not found!" );   
+    });
+```
+
+### Atm_esp8266_httpd_simple & send( String content ) ###
+
+Send a content string to the web browser using the default ```text/html``` content-type and result code ```200```.
+
+```c++
+  server.begin()
+    .onRequest( "/hello", [] ( int idx, int v, int up ) {
+      server.send( "<!DOCTYPE html><html><body>Hello world!</body></html>" );   
+    });
+```
+
+### Atm_esp8266_httpd_simple & start() ###
+### Atm_esp8266_httpd_simple & list() ###
 ### args() ###
 ### arg() ###
 ### argName() ###
 ### uri() ###
 ### EVT_START ###
-### trace() ###
+### Atm_esp8266_httpd_simple & trace() ###
