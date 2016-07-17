@@ -6,7 +6,7 @@ The Atm_esp8266_wifi component connects to a wifi network and generates actions 
 * [The WIFi Manager](#the-wifi-manager)  
 * [Synopsis](#synopsis)  
 * [onChange()](#atm_esp8266_wifi--onchange-int-state-connector-connector-arg-)  
-* [ip()](#ipaddress-ip-)  
+* [ip()](#ipaddress-ip-void-)  
 * [led()](#atm_esp8266_wifi--led-int-pin-bool-activelow--false-)  
 * [start()](#atm_esp8266_wifi--start-void-)  
 * [EVT_START](#evt_start)  
