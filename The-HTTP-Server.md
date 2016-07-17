@@ -43,7 +43,7 @@ void setup() {
     .onChange( true, [] ( int idx, int v, int up  ) {
       Serial.print( "Connected to Wifi, browse to http://");
       Serial.println( wifi.ip() );
-      server.start();
+      server.start(); // Time to start the web server
     })
     .onChange( false, [] ( int idx, int v, int up  ) {
       Serial.println( "Lost Wifi connection");      
