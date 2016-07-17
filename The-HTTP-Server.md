@@ -79,7 +79,7 @@ void loop() {
 ### Atm_esp8266_httpd_simple & begin( void ) ###
 
 Initializes the HTTP server state machine.
-Not ethat the web server will only start listening for incoming connections after an EVT_START event (or the start() method).
+Note that the web server will only start listening for incoming connections after an EVT_START event (or the start() method).
 
 ```c++
 #include <Automaton.h>
