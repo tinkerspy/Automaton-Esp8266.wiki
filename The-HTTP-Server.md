@@ -155,6 +155,8 @@ Send a content string to the web browser using the default ```text/html``` conte
 
 ### Atm_esp8266_httpd_simple & start() ###
 
+Starts the webserver (which is not started by ```begin```). 
+Triggers an EVT_START event.
 
 ```c++  
   wifi.begin( ap_ssid, ap_password ) 
@@ -226,6 +228,29 @@ Returns the name of the argument indicated by ```idx```.
 
 Returns the uri of the current request.
 
+```c++
+  // for http://12.23.34.45/on?id=6
+  Serial.println( server.uri() ); // Prints "/on"
+  Serial.println( server.arg( "id" ) ); // Prints '6'
+``` 
+
 ### EVT_START ###
 
+Same as the start() method.
+
+```c++
+  server.trigger( server.EVT_START );
+
+  button.begin( D2 )
+    .onPress( server, server.EVT_START );
+
+```
+
 ### Atm_esp8266_httpd_simple & trace() ###
+
+To monitor the behavior of this machine you may log state change events to a Stream object like Serial.
+
+```c++
+Serial.begin( 9600 );
+server.trace( Serial );
+```
