@@ -48,7 +48,7 @@ The Atm_esp8266_httpc_simple component provides an event driven web client with 
 
 ### Examples ###
 
-## hello_world.ino ##
+#### hello_world.ino ####
 
 A very basic webserver that listens to the / url and displays a *Hello World!* message in the web browser.
 
