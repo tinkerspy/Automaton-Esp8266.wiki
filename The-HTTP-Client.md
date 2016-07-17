@@ -1,6 +1,6 @@
 ### The HTTP Client ###
 
-The Atm_esp8266_httpc_simple component provides an event driven web client with a simple Automaton interface.
+The Atm_esp8266_httpc_simple component provides an asynchronous event driven web client with a simple Automaton interface.
 
 * begin()
 * onStart()
