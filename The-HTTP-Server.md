@@ -74,9 +74,47 @@ void loop() {
 }
 ```
 
-### begin() ###
-### reply() ###
+### begin( void ) ###
+
+Initializes the HTTP server state machine.
+
+### reply( const char * s ) ###
+
+Sets the content that is returned when a URL is accessed. The default reply is a two character string: 'OK'.
+
+The reply() content is only used if no other content is sent by the handler via the send() method.
+
+```c++
+  // Reply 'Hello world' to every request to every URL
+  server.begin()
+    reply( "Hello world" )
+    onRequest();
+
+```
+
+### onRequest( url, {connector}, {connector-arg} ) ###
+
+Sets a handler for a certain url. 
+
+### onRequest( {connector}, {connector-arg} ) ###
+
+Sets a handler for all urls.
+Also useful to create a 404 page.
+
 ### onRequest() ###
+
+Catchall for all urls. This form of onRequest() makes sure all incoming HTTP requests receive the installed reply(). Specific onRequest calls take precedence.
+
+```c++
+
+  server.begin()
+    .onRequest( "/on", led, led.EVT_ON )
+    .onRequest( "/off", led, led.EVT_OFF )
+    .onRequest( [] ( int idx, int v, int up ) {
+      server.send( 404, "text/plain", "Page not found!" );   
+    });
+```
+
 ### send() ###
 ### start() ###
 ### list() ###
