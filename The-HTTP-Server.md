@@ -77,6 +77,7 @@ void loop() {
 ### Atm_esp8266_httpd_simple & begin( void ) ###
 
 Initializes the HTTP server state machine.
+Not ethat the web server will only start listening for incoming connections after an EVT_START event (or the start() method).
 
 ### Atm_esp8266_httpd_simple & reply( const char * s ) ###
 
@@ -154,6 +155,22 @@ Send a content string to the web browser using the default ```text/html``` conte
 ```
 
 ### Atm_esp8266_httpd_simple & start() ###
+
+
+```c++  
+  wifi.begin( ap_ssid, ap_password ) 
+    .onChange( true, [] ( int idx, int v, int up  ) {
+      Serial.print( "Connected to Wifi, browse to http://");
+      Serial.println( wifi.ip() );
+      server.start();
+    })
+    .start();
+
+
+  server.begin() 
+    .onRequest( "/on", led, led.EVT_ON );
+```
+
 ### Atm_esp8266_httpd_simple & list() ###
 ### args() ###
 ### arg() ###
