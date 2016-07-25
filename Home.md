@@ -1,6 +1,6 @@
 ### Automaton-Esp8266 ###
 
-Automaton-Esp8266 is an extension to the [Automaton framework](/tinkerspy/Automaton/wiki) that supports asyncronous network operations in an event driven manner on the esp8266 microcontrollers. It encapsulates esp8266 library functions in an Automaton like interface.
+Automaton-Esp8266 is an extension to the [Automaton framework](/tinkerspy/Automaton/wiki) that supports asynchronous network operations in an event driven manner on the esp8266 microcontrollers. It encapsulates esp8266 library functions in an Automaton like interface.
 
 ```c++
 #include <Automaton.h>
