@@ -63,7 +63,7 @@ Initializes a http client by setting the hostname (or ip address) and port to co
 is not actually created before an EVT_START event is received (or the start() method is called).
 
 ```c++
-  client.begin( "172.22.22.100" );
+  client.begin( "172.22.22.100", 1080 );
 ```
 
 ### Atm_esp8266_httpc_simple & onStart( {connector}, {connector-arg} ) ###
@@ -76,7 +76,7 @@ which allows us to prepare the URL's inside the component definition.
 
 void setup() {
 
-  client.begin( "172.22.22.100")
+  client.begin( "172.22.22.100" )
     .onStart( []( int idx, int v, int ) {
       switch ( v ) {
         case 0:
@@ -108,7 +108,7 @@ In this handler the requested content, headers and result code are available.
 
 void setup() {
 
-  client.begin( "172.22.22.100")
+  client.begin( "172.22.22.100" )
     .get( "/status" )
     .onFinish( []( int idx, int v, int ) {
        if ( client.is_success() ) {
@@ -129,7 +129,7 @@ Starts a client connection with an optional subcode (equivalent to EVT_START + s
 
 ```c++
 
-enum { ON, OFF }; // enum instead of bare constants
+enum { ON, OFF }; // This time we use enums instead of bare constants
 
 void setup() {
 
@@ -188,11 +188,11 @@ Returns the responseCode of the last HTTP request as an int value.
 void setup() {
 
   client.begin( "lamp1.bedroom.tinkerspy.nl" )
-    .get( "/on", "led=4&brightness=50" )
+    .get( "/status" )
     .onFinish( [] ( int idx, int v, int up ) {
       Serial.print( "HTTP result: ");
       Serial.println( client.responseCode() );
-    })
+    });
     
 }
 ```
@@ -205,11 +205,11 @@ Returns the response content of the last HTTP request as a String object.
 void setup() {
 
   client.begin( "lamp1.bedroom.tinkerspy.nl" )
-    .get( "/on", "led=4&brightness=50" )
+    .get( "/status" )
     .onFinish( [] ( int idx, int v, int up ) {
       Serial.print( "HTTP response content: ");
       Serial.println( client.content() );
-    })
+    });
     
 }
 ```
@@ -222,11 +222,11 @@ Returns the response content of the last HTTP request as a String object.
 void setup() {
 
   client.begin( "lamp1.bedroom.tinkerspy.nl" )
-    .get( "/on", "led=4&brightness=50" )
+    .get( "/status" )
     .onFinish( [] ( int idx, int v, int up ) {
       Serial.print( "HTTP response headers: ");
       Serial.println( client.headers() );
-    })
+    });
     
 }
 ```
