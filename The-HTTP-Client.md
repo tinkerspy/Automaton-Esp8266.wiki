@@ -2,20 +2,24 @@
 
 The Atm_esp8266_httpc_simple component provides an asynchronous event driven web client with a simple Automaton interface.
 
-* begin()
-* onStart()
-* onFinish()
-* start()
-* get()
-* post()
-* responseCode()
-* content()
-* headers()
-* is_success()
-* is_redirect()
-* is_error()
-* EVT_START
-* trace()
+<!-- md-tocify-begin -->
+* [The HTTP Client](#the-http-client)  
+* [begin()](#atm_esp8266_httpc_simple--begin-const-char--host-int-port--80-)  
+* [onStart()](#atm_esp8266_httpc_simple--onstart-connector-connector-arg-)  
+* [onFinish()](#atm_esp8266_httpc_simple--onfinish-connector-connector-arg-)  
+* [start()](#atm_esp8266_httpc_simple--start-int-subcode--0-)  
+* [get()](#atm_esp8266_httpc_simple--get-string-path-string-data--int-maxresponsesize--1024-)  
+* [post()](#atm_esp8266_httpc_simple--post-string-path-string-data--int-maxresponsesize--1024-)  
+* [responseCode()](#int-responsecode-)  
+* [content()](#string-content-)  
+* [headers()](#string-headers-)  
+* [is_success()](#bool-is_success-)  
+* [is_redirect()](#bool-is_redirect-)  
+* [is_error()](#bool-is_error-)  
+* [EVT_START](#evt_start)  
+* [trace()](#atm_esp8266_httpc_simple--trace-)  
+
+<!-- md-tocify-end -->
 
 ### Synopsis
 
