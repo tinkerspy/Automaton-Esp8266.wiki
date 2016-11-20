@@ -20,8 +20,6 @@ The Atm_esp8266_wifi component connects to a wifi network and generates actions 
 #include <Automaton.h>
 #include <Atm_esp8266.h>
 
-Atm_esp8266_wifi wifi;
-
 char ap_ssid[] = "MySSID";
 char ap_password[] = "MyPASSWORD";
 

@@ -25,7 +25,6 @@ The Atm_esp8266_httpd_simple component provides an asynchronous event driven web
 
 // Control a led on pin D5 with this simple webserver
 
-Atm_esp8266_wifi wifi;
 Atm_esp8266_httpd_simple server( 80 );
 Atm_led led;
 
@@ -85,7 +84,6 @@ Note that the web server will only start listening for incoming connections afte
 #include <Automaton.h>
 #include <Atm_esp8266.h>
 
-Atm_esp8266_wifi wifi;
 Atm_esp8266_httpd_simple server( 80 );
 Atm_led led;
 
@@ -208,7 +206,6 @@ Returns the number of GET or POST arguments sent in the request.
 #include <Automaton.h>
 #include <Atm_esp8266.h>
 
-Atm_esp8266_wifi wifi;
 Atm_esp8266_httpd_simple server( 80 );
 
 void setup() {
