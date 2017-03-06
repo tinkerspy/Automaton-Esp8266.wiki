@@ -109,6 +109,8 @@ This method is called after the http request is finished.
 The (optional) subcode used to trigger the request is passed as the 'v' argument.
 In this handler the requested content, headers and result code are available.
 
+
+```c++
 void setup() {
 
   client.begin( "172.22.22.100" )
@@ -125,6 +127,7 @@ void setup() {
     });
 
 }
+```
 
 ### Atm_esp8266_httpc_simple & start( int subCode = 0 ) ###
 
